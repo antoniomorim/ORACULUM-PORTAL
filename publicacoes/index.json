@@ -2,6 +2,14 @@
   "projeto": "ORACULUM",
   "versao": "1.0",
   "autor": "Professor Antônio Carlos Morim",
-  "atualizado_em": null,
-  "edicoes": []
+  "atualizado_em": "2026-12-20",
+  "edicoes": [
+    {
+      "id": "001",
+      "data": "2026-12-20",
+      "titulo": "Pergaminho Digital Nº 001",
+      "resumo": "A inteligência artificial encontra os limites do mundo físico. Oito sinais, três hipóteses causais e três previsões em investigação. Edição experimental.",
+      "arquivo": "./publicacoes/2026-12-20.html"
+    }
+  ]
 }
