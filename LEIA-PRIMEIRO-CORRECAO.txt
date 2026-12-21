@@ -1,0 +1,41 @@
+ORACULUM - CORRECAO DO PROCESSO DE ATUALIZACAO AUTOMATICA
+21 de dezembro de 2026
+
+O QUE FOI CORRIGIDO
+- O workflow agora IMPLANTA o site com actions/deploy-pages apos atualizar os JSON.
+  Isso corrige a dependencia de um novo build Pages apos commit automatico.
+- Um upload na branch main tambem aciona implantacao do site com os arquivos existentes.
+- O navegador e o PWA conferem os dados automaticamente a cada 10 minutos
+  enquanto abertos, ao reabrir a aba e ao reconectar a internet.
+- Nao inclui credenciais Google na pasta publica.
+
+O QUE VOCE PRECISA FAZER
+1. Descompacte este ZIP no computador. Nao envie o ZIP inteiro ao GitHub.
+2. Envie o CONTEUDO extraido para a raiz do repositorio ORACULUM-PORTAL
+   na branch main, preservando todas as subpastas, inclusive .github/workflows/.
+   Se o GitHub perguntar se deseja substituir arquivos de mesmo nome, confirme.
+3. Clique Commit changes.
+4. No GitHub: Settings > Pages > Build and deployment > Source:
+   escolha GitHub Actions (nao Deploy from a branch).
+5. Em Actions, abra 'ORACULUM - Atualizar memoria e publicar portal'.
+   A execucao gerada pelo upload deve publicar a edicao incluida (sem Sheets).
+6. Confira 'Pages > Visit site' e abra este arquivo no site:
+   /data/pergaminhos/latest.json
+7. Para ativar a rotina diaria: na mesma tela Actions, Run workflow.
+   A execucao manual ou agendada exige autenticacao Google Cloud,
+   permissao da conta de servico na ORACULUM_MEMORY e acesso do GitHub
+   ao provedor Workload Identity. Se houver erro, examine o passo
+   'Autenticar no Google Cloud' ou 'Exportar sinais da memoria cientifica'.
+
+IMPORTANTE
+- Nao foi possivel verificar remotamente o repositorio nem ativar o Pages
+  por esta conversa; a publicacao so sera confirmada apos os testes do site.
+- O workflow agendado consulta a planilha as 09:30 em Brasilia, sujeito
+  a atrasos do GitHub. O ORACULUM Research atualiza a memoria as 08:00.
+- A atualizacao automatica publica um BOLETIM TECNICO proveniente dos registros
+  do Sheets. O texto editorial integral nao e enviado automaticamente pelo
+  ChatGPT ao GitHub (a integracao editorial ainda nao existe).
+- O pacote reconstruiu um portal de recuperacao, sem garantir preservacao de
+  eventuais alteracoes do aplicativo original. Faca backup da branch antes
+  de substituir o portal integral; se ja tiver alteracoes proprias, use
+  somente o ZIP de patch do workflow, main.js e service-worker.js.
